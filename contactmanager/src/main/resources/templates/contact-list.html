@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::body})">
+<body>
+<div class="container mt-4">
+    <h2>Contact List</h2>
+    <a class="btn btn-primary mb-3" href="/add">Add New Contact</a>
+    <table class="table table-bordered">
+        <thead>
+        <tr><th>Name</th><th>Phone</th><th>Email</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="contact : ${contacts}">
+            <td th:text="${contact.name}"></td>
+            <td th:text="${contact.phone}"></td>
+            <td th:text="${contact.email}"></td>
+            <td>
+                <a th:href="@{/edit/{id}(id=${contact.id})}" class="btn btn-sm btn-warning">Edit</a>
+                <a th:href="@{/delete/{id}(id=${contact.id})}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
